@@ -25,7 +25,7 @@ It is one static page. No sign up, no server, no ads. Your data stays in your br
 
 ## Why I made it
 
-Every semester my class group fills up with the same questions: "agar is semester 3.5 aaye to CGPA kitna hoga?", "repeat wala course kaise count hota hai?". Most online calculators are American (no HEC table, credit hours don't work the same way), only do one semester, or are covered in ads. I wanted one page I could share in the group that does the whole thing, including the "what do I need" maths.
+The same questions come up in class groups every semester: "agar is semester 3.5 aaye to CGPA kitna hoga?", "repeat wala course kaise count hota hai?". Most online calculators are American (no HEC table, credit hours don't work the same way), only do one semester, or are covered in ads. I wanted one page I could share in the group that does the whole thing, including the "what do I need" maths.
 
 ## How to use
 
