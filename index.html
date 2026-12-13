@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGPA Planner - GPA and CGPA calculator (HEC scale)</title>
+  <meta name="description" content="Semester GPA and CGPA calculator for Pakistani universities with the HEC 4.00 scale, repeated courses and a target CGPA planner. Works offline.">
+  <meta name="theme-color" content="#1d3557">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar no-print">
+    <div class="wrap bar-row">
+      <strong class="logo"><img src="icon.svg" alt="" width="26" height="26"> CGPA Planner</strong>
+      <nav class="tools">
+        <button type="button" id="btn-sample" class="link">Load sample</button>
+        <button type="button" id="btn-export" class="link">Export</button>
+        <label class="link file-btn">Import<input type="file" id="file-import" accept="application/json,.json" hidden></label>
+        <button type="button" id="btn-print" class="link">Print / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary card" aria-live="polite">
+      <div class="big">
+        <span class="label">CGPA</span>
+        <span id="sum-cgpa" class="value">-</span>
+      </div>
+      <dl class="facts">
+        <div><dt>Credit hours</dt><dd id="sum-credits">0</dd></div>
+        <div><dt>Semesters</dt><dd id="sum-sems">0</dd></div>
+        <div><dt>HEC band</dt><dd id="sum-band">-</dd></div>
+      </dl>
+      <svg id="trend" class="trend" viewBox="0 0 300 70" preserveAspectRatio="none" aria-label="CGPA after each semester"></svg>
+      <p id="sum-note" class="note"></p>
+    </section>
+
+    <section class="card settings no-print">
+      <div class="field">
+        <label for="scale">Grading scale</label>
+        <select id="scale">
+          <option value="hec">HEC Pakistan (4.00)</option>
+          <option value="rounded">HEC cut-offs, rounded points (3.67, 3.33, ...)</option>
+          <option value="custom">Custom (edit below)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="repeat">Repeated course counts</label>
+        <select id="repeat">
+          <option value="latest">Latest attempt</option>
+          <option value="best">Best attempt</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rounding">Show values</label>
+        <select id="rounding">
+          <option value="round">Rounded to 2 decimals</option>
+          <option value="truncate">Truncated to 2 decimals</option>
+        </select>
+      </div>
+      <details id="scale-editor" class="scale-editor">
+        <summary>Grade table</summary>
+        <p class="hint">Grade points and the minimum percentage for each grade. Pick "Custom" to edit, for example if your university uses a different table.</p>
+        <table class="scale-table">
+          <thead><tr><th>Grade</th><th>Points</th><th>Min %</th><th></th></tr></thead>
+          <tbody id="scale-body"></tbody>
+        </table>
+        <button type="button" id="add-grade" class="small">Add grade</button>
+        <p id="scale-errors" class="error"></p>
+      </details>
+    </section>
+
+    <section id="semesters"></section>
+    <button type="button" id="add-sem" class="primary no-print">Add semester</button>
+
+    <section class="card planner">
+      <h2>Target planner</h2>
+      <div class="planner-grid">
+        <div class="field">
+          <label for="target">Target CGPA</label>
+          <input id="target" type="number" step="0.01" min="0" max="4" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="remaining">Credit hours left</label>
+          <input id="remaining" type="number" step="1" min="1" inputmode="numeric">
+        </div>
+      </div>
+      <div id="plan-result" class="plan-result"></div>
+      <div class="whatif">
+        <label for="whatif">If I get a GPA of <strong id="whatif-val">3.00</strong> from now on</label>
+        <input id="whatif" type="range" min="0" max="4" step="0.01" value="3">
+        <p id="whatif-out"></p>
+      </div>
+    </section>
+
+    <p class="foot no-print">Everything is saved in this browser only. Use Export to keep a backup or move to another phone. <a href="https://github.com/mirmueezakhtar/cgpa-planner">Source on GitHub</a></p>
+  </main>
+
+  <template id="tpl-sem">
+    <section class="card sem">
+      <div class="sem-head">
+        <input class="sem-name" aria-label="Semester name">
+        <span class="sem-gpa"></span>
+        <button type="button" class="icon del-sem no-print" title="Delete semester" aria-label="Delete semester">&times;</button>
+      </div>
+      <div class="table-wrap">
+        <table class="courses">
+          <thead><tr><th>Course</th><th>Code</th><th>Cr.</th><th>Grade / marks</th><th class="no-print"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button type="button" class="small add-course no-print">Add course</button>
+    </section>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
